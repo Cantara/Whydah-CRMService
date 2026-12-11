@@ -33,6 +33,190 @@ units:
     type: component
     description: Contact record lifecycle management including create, update, and lookup.
 
+  # Claude Code agent skills (.claude/skills/*/SKILL.md) — kind: skill units per SPEC.md §4.3a.
+  # Selection-gated like knowledge (intent/scope/audience); action_scope omitted since these are
+  # read-reference deep-dives, not mutating playbooks, and action_scope is OPTIONAL at v0.26.
+  - id: whydah-crmservice-api-routing
+    path: .claude/skills/whydah-crmservice-api-routing/SKILL.md
+    kind: skill
+    intent: "What's the real HTTP route tree for this service, and why do two POST routes share one handler?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/java/net/whydah/crmservice/Main.java"]
+  - id: whydah-crmservice-build-packaging
+    path: .claude/skills/whydah-crmservice-build-packaging/SKILL.md
+    kind: skill
+    intent: "Which of the three package-phase build artifacts should I actually ship, and why do they disagree?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["pom.xml"]
+  - id: whydah-crmservice-config-system
+    path: .claude/skills/whydah-crmservice-config-system/SKILL.md
+    kind: skill
+    intent: "How does a config key get from crmservice.properties to an @Named Guice injection point?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/resources/crmservice.properties", "src/main/java/net/whydah/crmservice/**"]
+  - id: whydah-crmservice-customer-data-storage
+    path: .claude/skills/whydah-crmservice-customer-data-storage/SKILL.md
+    kind: skill
+    intent: "How is a Customer record actually stored in the customers table, and why would it truncate or garble?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/java/net/whydah/crmservice/customer/CustomerRepository.java", "src/main/resources/db/migration/postgresql/**"]
+  - id: whydah-crmservice-customer-id-resolution
+    path: .claude/skills/whydah-crmservice-customer-id-resolution/SKILL.md
+    kind: skill
+    intent: "Which id does CreateCustomerHandler actually store for a new customer, and why does an unauthorized request still mutate data?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/java/net/whydah/crmservice/customer/CreateCustomerHandler.java"]
+  - id: whydah-crmservice-db-migrations
+    path: .claude/skills/whydah-crmservice-db-migrations/SKILL.md
+    kind: skill
+    intent: "How do Flyway migrations run here, and why would one silently fail to apply?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/resources/db/migration/postgresql/**", "src/main/java/net/whydah/crmservice/Main.java"]
+  - id: whydah-crmservice-dependency-pinning
+    path: .claude/skills/whydah-crmservice-dependency-pinning/SKILL.md
+    kind: skill
+    intent: "Why is pom.xml's netty/jackson pinning shaped the way it is, and what will a Renovate PR break if it changes?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["pom.xml", "renovate.json"]
+  - id: whydah-crmservice-email-verification
+    path: .claude/skills/whydah-crmservice-email-verification/SKILL.md
+    kind: skill
+    intent: "How does the email verification token flow work end to end, and which send path actually fires?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/java/net/whydah/crmservice/verification/EmailVerificationHandler.java"]
+  - id: whydah-crmservice-external-domain-model
+    path: .claude/skills/whydah-crmservice-external-domain-model/SKILL.md
+    kind: skill
+    intent: "Where does the Customer/EmailAddress/PhoneNumber domain model actually live, since it's not in this repo?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["pom.xml", "src/main/java/net/whydah/crmservice/**"]
+  - id: whydah-crmservice-health-metrics-reporting
+    path: .claude/skills/whydah-crmservice-health-metrics-reporting/SKILL.md
+    kind: skill
+    intent: "Which of this service's health/metrics endpoints should a monitor actually be wired to?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/java/net/whydah/crmservice/health/**"]
+  - id: whydah-crmservice-knowledge-yaml-drift
+    path: .claude/skills/whydah-crmservice-knowledge-yaml-drift/SKILL.md
+    kind: skill
+    intent: "Where has this very knowledge.yaml drifted from the real source tree, and how do I fix it given it's signed?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["knowledge.yaml", "pom.xml", "src/main/java/net/whydah/crmservice/**"]
+  - id: whydah-crmservice-phone-verification
+    path: .claude/skills/whydah-crmservice-phone-verification/SKILL.md
+    kind: skill
+    intent: "How does the SMS PIN phone-verification flow work, and where is the PIN actually cached?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/java/net/whydah/crmservice/verification/PhoneVerificationHandler.java"]
+  - id: whydah-crmservice-profile-image-storage
+    path: .claude/skills/whydah-crmservice-profile-image-storage/SKILL.md
+    kind: skill
+    intent: "How are profile images stored and served, and what happens to them when a customer is deleted?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/java/net/whydah/crmservice/profilepicture/**"]
+  - id: whydah-crmservice-release-process
+    path: .claude/skills/whydah-crmservice-release-process/SKILL.md
+    kind: skill
+    intent: "How does a release actually get cut in this repo's git history, and what does the pom.xml <scm><tag> quirk mean?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["pom.xml"]
+  - id: whydah-crmservice-security-model
+    path: .claude/skills/whydah-crmservice-security-model/SKILL.md
+    kind: skill
+    intent: "How is a request authorized here, and does a 401 check actually stop the request from executing?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/java/net/whydah/crmservice/security/**"]
+  - id: whydah-crmservice-testing-debt
+    path: .claude/skills/whydah-crmservice-testing-debt/SKILL.md
+    kind: skill
+    intent: "What does mvn test actually cover in this repo, and can a green run be trusted as proof anything works?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/test/java/net/whydah/crmservice/**"]
+  - id: whydah-crmservice-verification-cache-hazelcast
+    path: .claude/skills/whydah-crmservice-verification-cache-hazelcast/SKILL.md
+    kind: skill
+    intent: "Where do pending email tokens and SMS PINs actually live, and what happens to them on restart or across instances?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["src/main/java/net/whydah/crmservice/verification/ActiveVerificationCache.java"]
+  - id: whydah-crmservice-vm-deployment-scripts
+    path: .claude/skills/whydah-crmservice-vm-deployment-scripts/SKILL.md
+    kind: skill
+    intent: "How is this service actually deployed, since there's no Dockerfile or K8s manifest in this repo?"
+    scope: project
+    audience: [agent]
+    load_eligible: true
+    action_scope:
+      tools: [Read, Grep]
+      paths: ["scripts/**"]
+
 # Serving Endpoint Binding (KCP SPEC v0.26 §3.12): authoritative manifest URL
 # and authorized MCP representative. Ignored by pre-0.26 verifiers.
 serving:
